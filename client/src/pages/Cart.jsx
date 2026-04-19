@@ -100,92 +100,96 @@ const Cart = () => {
     const { subtotal, discount, total } = calculateTotals();
 
     return (
-        <>
+        <div className='min-h-[60vh]'>
             {loading && <Loading />}
             {error && <Error error={error} />}
             {products.length === 0 ? (
                 <Empty page="Cart" img={empty} />
             ) : (
-                <>
-                    <h1 className="text-3xl font-bold text-center my-6">Your Cart</h1>
-                    {/* outter div */}
-                    <div className="xs:w-[95vw] sm:[90vw] md:w-5/6 mx-auto text-center sm:flex justify-between">
-                        <div className="flex flex-col xs:text-xs md:text-sm p-1 sm:w-1/2 border-1">
-                            {products.map((product) => {
+                <div className='max-w-screen-xl mx-auto px-4 py-8 animate-fade-in-up'>
+                    <h1 className="text-3xl font-bold text-center mb-8 text-gray-900">Your Cart</h1>
+                    <div className="flex flex-col sm:flex-row gap-6 items-start">
+                        {/* Cart Items */}
+                        <div className="flex flex-col w-full sm:w-3/5 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                            {products.map((product, index) => {
                                 const item = cartItems.find(e => e.id === product._id) || { count: 1 };
                                 return (
                                     <div
                                         key={product.id}
-                                        className='border-b-1 flex items-start relative xs:h-[110px] sm:h-[120px] py-4'>
-                                        <p className="xs:text-xs sm:text-sm cursor-pointer hover:scale-110 absolute xs:top-0 xs:right-0" onClick={() => toggleItemCart(product._id)}>
-                                            ❌
-                                        </p>
-                                        <Link to={`/product-details/${product._id}`} className='xs:w-1/3 xs:h-2/3 h-full m-auto flex justify-center items-center  sm:mr-2 md:mr-0'>
-                                            <img src={product.img} alt={product.title} className='h-full' />
+                                        className={`flex items-start relative p-4 ${index < products.length - 1 ? 'border-b border-gray-100' : ''}`}>
+                                        <button
+                                            className="absolute top-3 right-3 w-7 h-7 flex items-center justify-center rounded-full hover:bg-red-50 transition-colors duration-200 text-xs"
+                                            onClick={() => toggleItemCart(product._id)}
+                                        >
+                                            ✕
+                                        </button>
+                                        <Link to={`/product-details/${product._id}`} className='w-24 h-24 flex-shrink-0 flex items-center justify-center mr-4'>
+                                            <img src={product.img} alt={product.title} className='h-full object-contain' />
                                         </Link>
-                                        <div className='xs:w-2/3 flex flex-col justify-start items-start gap-2 text-sm font-medium'>
-                                            <p className="xs:text-base md:text-lg text-left font-medium text-gray-900">
+                                        <div className='flex flex-col gap-1.5 flex-grow pr-6'>
+                                            <p className="text-sm md:text-base font-semibold text-gray-900">
                                                 {product.title}
                                             </p>
-                                            <p className="xs:text-xs md:text-sm gap-2 font-medium text-gray-500">
-                                                Qty:
+                                            <div className="flex items-center gap-1 text-xs text-gray-400">
+                                                <span>Qty:</span>
                                                 <button
                                                     onClick={() => decCount(product._id, product.sellPrice)}
-                                                    className={`inline-flex ml-4 px-2 border-1 ${item.count <= 1 ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                                    className={`w-6 h-6 rounded border border-gray-200 text-xs font-medium transition-colors duration-150 ${item.count <= 1 ? 'opacity-30 cursor-not-allowed' : 'hover:bg-gray-100'}`}
                                                     disabled={item.count <= 1}
-
                                                 >-</button>
-                                                <p className='inline-flex px-2 border-1'>
+                                                <span className='w-6 text-center font-semibold text-gray-700'>
                                                     {item.count}
-                                                </p>
+                                                </span>
                                                 <button
                                                     onClick={() => incCount(product._id, product.sellPrice)}
-                                                    className={`inline-flex px-2 border-1 ${item.count >= 5 ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                                    className={`w-6 h-6 rounded border border-gray-200 text-xs font-medium transition-colors duration-150 ${item.count >= 5 ? 'opacity-30 cursor-not-allowed' : 'hover:bg-gray-100'}`}
                                                     disabled={item.count > 5}
                                                 >+</button>
-                                            </p>
-                                            <div className='flex justify-between items-start flex-col w-full'>
-                                                <p className="xs:text-xs md:text-sm text-gray-500">
-                                                    Price: {`\u20B9 ${new Intl.NumberFormat('en-IN').format(product.sellPrice)}`}
-                                                </p>
-                                                {
-                                                    item.subTotal !== product.sellPrice ? (
-                                                        <p className="xs:text-xs md:text-sm text-gray-500 justify-between">
-                                                            Subtotal: {`\u20B9 ${new Intl.NumberFormat('en-IN').format(item.subTotal)}`}
-                                                        </p>
-                                                    ) : ''
-                                                }
                                             </div>
+                                            <p className="text-sm font-bold text-gray-900">
+                                                {`\u20B9 ${new Intl.NumberFormat('en-IN').format(product.sellPrice)}`}
+                                            </p>
+                                            {item.subTotal !== product.sellPrice && (
+                                                <p className="text-xs text-gray-400">
+                                                    Subtotal: {`\u20B9 ${new Intl.NumberFormat('en-IN').format(item.subTotal)}`}
+                                                </p>
+                                            )}
                                         </div>
                                     </div>
                                 );
                             })}
                         </div>
-                        <div className="px-4 py-3 bg-gray-50 h-full w-1/2 md:mx-4 border-1 xs:w-full sm:w-1/2 xs:m-0 ">
-                            <div className="flex justify-between mb-2">
-                                <span>Subtotal:</span>
-                                <span>{`\u20B9 ${new Intl.NumberFormat('en-IN').format(subtotal)}`}</span>
+
+                        {/* Order Summary */}
+                        <div className="w-full sm:w-2/5 bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:sticky sm:top-24">
+                            <h2 className='font-bold text-gray-900 text-lg mb-4'>Order Summary</h2>
+                            <div className="flex justify-between mb-3 text-sm text-gray-500">
+                                <span>Subtotal</span>
+                                <span className='font-medium text-gray-700'>{`\u20B9 ${new Intl.NumberFormat('en-IN').format(subtotal)}`}</span>
                             </div>
-                            <div className="flex justify-between mb-2">
-                                <span>Discount ({DISCOUNT_PERCENT}%):</span>
-                                <span>- {`\u20B9 ${new Intl.NumberFormat('en-IN').format(discount)}`}</span>
+                            <div className="flex justify-between mb-3 text-sm text-gray-500">
+                                <span>Discount ({DISCOUNT_PERCENT}%)</span>
+                                <span className='font-medium text-emerald-500'>- {`\u20B9 ${new Intl.NumberFormat('en-IN').format(discount)}`}</span>
                             </div>
-                            <div className="flex justify-between mb-2">
-                                <span>Delivery Fee:</span>
-                                <span>{`\u20B9 ${new Intl.NumberFormat('en-IN').format(DELIVERY_FEE)}`}</span>
+                            <div className="flex justify-between mb-4 text-sm text-gray-500">
+                                <span>Delivery</span>
+                                <span className='font-medium text-emerald-500'>{DELIVERY_FEE === 0 ? 'Free' : `\u20B9 ${new Intl.NumberFormat('en-IN').format(DELIVERY_FEE)}`}</span>
                             </div>
-                            <div className="flex justify-between font-bold">
-                                <span>Total:</span>
-                                <span>{`\u20B9 ${new Intl.NumberFormat('en-IN').format(total)}`}</span>
+                            <div className='border-t border-gray-100 pt-4'>
+                                <div className="flex justify-between font-bold text-gray-900 text-lg">
+                                    <span>Total</span>
+                                    <span>{`\u20B9 ${new Intl.NumberFormat('en-IN').format(total)}`}</span>
+                                </div>
                             </div>
+                            <button className='btn-primary w-full mt-6 py-3 text-center'>
+                                Proceed to Checkout
+                            </button>
                         </div>
                     </div>
-                </>
+                </div>
             )}
-        </>
+        </div>
     );
 };
 
 export default Cart;
-
-

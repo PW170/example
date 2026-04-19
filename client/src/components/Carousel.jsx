@@ -12,26 +12,18 @@ const Carousel = () => {
         speed: 3000,
         autoplaySpeed: 3000,
         adaptiveHeight: true,
-        cssEase: "ease-in"
+        cssEase: "ease-in-out",
+        arrows: false,
+        dots: true,
     };
     return (
-        <div className='max-w-[90%] mx-auto'>
+        <div className='max-w-[92%] mx-auto mt-4 rounded-2xl overflow-hidden shadow-sm'>
             <Slider {...settings}>
-                <div>
-                    <img src={arr[0]} alt="slides" />
-                </div>
-                <div>
-                    <img src={arr[1]} alt="slides" />
-                </div>
-                <div>
-                    <img src={arr[2]} alt="slides" />
-                </div>
-                <div>
-                    <img src={arr[3]} alt="slides" />
-                </div>
-                <div>
-                    <img src={arr[4]} alt="slides" />
-                </div>
+                {arr.map((image, i) => (
+                    <div key={i}>
+                        <img src={image} alt={`ShoeVista Collection ${i + 1}`} className='w-full object-cover' />
+                    </div>
+                ))}
             </Slider>
         </div>
     )

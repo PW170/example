@@ -52,54 +52,55 @@ const WishList = () => {
     }, [list]);
 
     return (
-        <div className="xs:w-[95vw] md:w-full mx-auto py-8">
+        <div className="xs:w-[95vw] md:w-full max-w-screen-xl mx-auto py-8 px-4 min-h-[60vh]">
             {loading && <Loading />}
             {error && <Error error={error} />}
             {products.length === 0 ? (
                 <Empty page="wishlist" img={box} />
             ) : (
-                <>
-                    <h1 className="text-3xl font-bold text-center mb-6">Your Wishlist</h1>
-                    <div className="grid grid-cols-2 md:w-5/6 md:mx-auto sm:grid-cols-3 lg:grid-cols-4 gap-6 ">
+                <div className='animate-fade-in-up'>
+                    <h1 className="text-3xl font-bold text-center mb-8 text-gray-900">Your Wishlist</h1>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                         {products.map((product) => (
                             <div
                                 key={product._id}
-                                className="bg-white p-1 border-1 hover:border-black xs:w-full h-[300px] overflow-hidden relative flex flex-col"
+                                className="bg-white rounded-xl border border-gray-100 hover:border-gray-300 overflow-hidden relative flex flex-col card-hover group"
                             >
                                 <button
                                     onClick={() => toggleItemWishList(product._id)}
-                                    className="absolute top-0 right-0 xs:text-xs  text-white rounded-full w-8 h-8  hover:scale-110"
+                                    className="absolute top-3 right-3 z-10 w-7 h-7 flex items-center justify-center rounded-full bg-white/80 backdrop-blur-sm shadow-sm hover:bg-red-50 hover:scale-110 transition-all duration-200 text-xs"
                                 >
-                                    ❌
+                                    ✕
                                 </button>
                                 <Link
                                     to={`/product-details/${product._id}`}
-                                    className="xs:w-2/3 xs:h-1/2  m-auto flex items-center justify-center"
+                                    className="p-4 pb-2 flex items-center justify-center h-48"
                                 >
                                     <img
                                         src={product.img}
                                         alt={product.title}
-                                        className="xs:h-1/2 sm:h-2/3"
+                                        className="h-full object-contain group-hover:scale-105 transition-transform duration-500"
                                     />
                                 </Link>
-                                <div className=" flex flex-col justify-end flex-grow ">
-                                    <div className='flex justify-end my-auto items-start flex-col'>
-                                        <h2 className="text-base font-semibold text-gray-800">{product.title}</h2>
-                                        <p className="text-sm text-gray-500 mt-1">
-                                            Price: {`\u20B9 ${new Intl.NumberFormat('en-IN').format(product.sellPrice)}`}
-                                        </p>
-                                    </div>
+                                <div className="p-4 pt-2 flex flex-col flex-grow">
+                                    <h2 className="text-sm font-semibold text-gray-800 truncate">{product.title}</h2>
+                                    <p className="text-lg font-bold text-gray-900 mt-1">
+                                        {`\u20B9 ${new Intl.NumberFormat('en-IN').format(product.sellPrice)}`}
+                                    </p>
                                     <button
                                         onClick={() => toggleItemCart(product._id)}
-                                        className={`text-sm w-full py-2 rounded-md border-1 hover:border-black hover:bg-opacity-90`}
+                                        className={`mt-auto text-sm w-full py-2.5 rounded-lg font-medium transition-all duration-200 ${cartList.includes(product._id)
+                                            ? 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                                            : 'btn-primary'
+                                            }`}
                                     >
-                                        {cartList.includes(product._id) ? 'Remove from cart' : 'Add to cart'}
+                                        {cartList.includes(product._id) ? 'Remove from Cart' : 'Add to Cart'}
                                     </button>
                                 </div>
                             </div>
                         ))}
                     </div>
-                </>
+                </div>
             )}
         </div>
     );

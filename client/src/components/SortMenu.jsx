@@ -25,20 +25,23 @@ const SortMenu = forwardRef(({ products, setData, isVisible, setVisibility }, re
     };
 
     return (
-        <div className='xs:mx-2 text-sm md:text-base' ref={ref}>
+        <div className='xs:mx-2 text-sm md:text-sm relative' ref={ref}>
             <button
-                className='border-1 border-gray-600 px-4 sm:py-1  hover:bg-gray-900 hover:text-white cursor-pointer'
+                className='flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 hover:border-gray-900 hover:bg-gray-900 hover:text-white transition-all duration-200 font-medium'
                 onClick={toggleSortMenu}
                 aria-expanded={isVisible}
                 aria-haspopup="true"
             >
-                Sort ↑↓
+                <span>Sort</span>
+                <svg className='w-3.5 h-3.5' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+                    <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2' d='M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4' />
+                </svg>
             </button>
             {isVisible && (
-                <div className='flex flex-col z-20 absolute shadow-lg bg-white'>
+                <div className='flex flex-col z-20 absolute mt-1 rounded-xl shadow-lg bg-white border border-gray-100 overflow-hidden min-w-[180px]'>
                     {sortBtns.map((btn, id) => (
                         <button
-                            className='w-full pr-6 pl-4 md:py-1 text-left border-1 border-gray-100 hover:bg-gray-900 hover:text-white'
+                            className='w-full px-4 py-2.5 text-left text-sm hover:bg-gray-50 text-gray-600 hover:text-gray-900 transition-colors duration-150'
                             onClick={() => handleSort(btn)}
                             key={id}
                         >

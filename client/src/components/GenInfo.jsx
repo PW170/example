@@ -26,17 +26,17 @@ const GenInfo = () => {
     ];
 
     return (
-        <div className='flex justify-center items-center my-20'>
-            <ul className='grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full max-w-screen-lg'>
+        <div className='flex justify-center items-center my-16 px-4'>
+            <ul className='grid gap-6 grid-cols-2 lg:grid-cols-4 w-full max-w-screen-lg'>
                 {
                     data.map((elem, id) => (
-                        <li className='flex flex-col items-center bg-white p-4' key={id}>
-                            <div className='flex-shrink-0 mb-2'>
-                                <img src={elem.src} alt={elem.title} className='h-16 w-16  rounded-full bg-slate-200' />
+                        <li className='flex flex-col items-center bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300 border border-gray-100' key={id}>
+                            <div className='flex-shrink-0 mb-3 p-3 bg-gray-50 rounded-full'>
+                                <img src={elem.src} alt={elem.title} className='h-12 w-12' />
                             </div>
                             <div className='text-center'>
-                                <p className='text-sm uppercase font-semibold'>{elem.title}</p>
-                                <p className='text-xs text-gray-500'>{elem.text}</p>
+                                <p className='text-sm font-semibold text-gray-900 tracking-wide'>{elem.title}</p>
+                                <p className='text-xs text-gray-400 mt-1'>{elem.text}</p>
                             </div>
                         </li>
                     ))
@@ -59,26 +59,30 @@ export const Brands = () => {
     ];
 
     return (
-        <div className='flex flex-col items-center my-16 w-full'>
-            <p className='text-2xl font-bold mb-6'>Top Brands</p>
-            <div className='flex flex-wrap justify-center'>
+        <div className='flex flex-col items-center my-16 w-full px-4'>
+            <h2 className='section-title text-2xl font-bold mb-8'>Top Brands</h2>
+            <div className='flex flex-wrap justify-center gap-4'>
                 {data.map((elem, id) => (
-                    <div key={id} className='relative w-[340px] h-[340px] mx-2 mb-6 hover:text-white'>
-                        <div className='absolute w-full flex justify-center items-center top-4  '>
-                            <p className='logo font-semibold z-50 '>{elem.name}</p>
+                    <div
+                        key={id}
+                        className='relative w-[280px] h-[280px] md:w-[300px] md:h-[300px] rounded-2xl overflow-hidden group cursor-pointer shadow-sm hover:shadow-xl transition-all duration-500'
+                        onClick={() => navigate(elem.to)}
+                    >
+                        <div className='absolute w-full flex justify-center items-center top-4 z-10'>
+                            <span className='logo font-semibold text-lg bg-white/80 backdrop-blur-sm px-4 py-1 rounded-full shadow-sm group-hover:bg-white/90 transition-all duration-300'>
+                                {elem.name}
+                            </span>
                         </div>
                         <img
                             src={elem.src}
                             alt={elem.name}
-                            className='w-full h-full object-cover'
+                            className='w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out'
                         />
-                        <button
-                            onClick={() => navigate(elem.to)}
-                            className='absolute inset-0 flex items-center justify-center
-                             bg-gray-800 text-white opacity-0 hover:opacity-80 transition-opacity duration-200'
-                        >
-                            Explore →
-                        </button>
+                        <div className='absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8'>
+                            <span className='text-white font-medium text-sm tracking-wider uppercase'>
+                                Explore Collection →
+                            </span>
+                        </div>
                     </div>
                 ))}
             </div>

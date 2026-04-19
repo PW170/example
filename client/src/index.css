@@ -1,14 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
 
 * {
     margin: 0;
     padding: 0;
     outline: none;
     box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
+    font-family: "Inter", "Poppins", sans-serif;
     scroll-behavior: smooth;
 }
 
@@ -22,32 +23,173 @@
     height: 100%;
 }
 
-
 #root {
     font-weight: 400;
     font-style: normal;
     position: relative;
+    background-color: #fafafa;
+    min-height: 100vh;
 }
 
-/* Width */
+/* ===== Premium Scrollbar ===== */
 .scroll-container::-webkit-scrollbar, body::-webkit-scrollbar {
-    width: 0; /* Thinner width for vertical scrollbar */
-    height: 0.15rem; /* Thinner height for horizontal scrollbar */
+    width: 6px;
+    height: 4px;
 }
 
-/* Track */
-.scroll-container::-webkit-scrollbar-track, body::-webkit-scrollbar {
-    background: rgb(255, 255, 255);
+.scroll-container::-webkit-scrollbar-track, body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 8px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #c4c4c4, #a0a0a0);
+    border-radius: 8px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #888, #666);
+}
+
+/* ===== Smooth Page Transitions ===== */
+.page-enter {
+    opacity: 0;
+    transform: translateY(8px);
+}
+.page-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* ===== Loading Spinner ===== */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-shimmer {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+/* ===== Premium Card Styles ===== */
+.card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Button Styles ===== */
+.btn-primary {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+    padding: 0.625rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.875rem;
+    letter-spacing: 0.025em;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(26, 26, 46, 0.3);
+}
+
+.btn-outline {
+    background: transparent;
+    color: #1a1a2e;
+    padding: 0.625rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.875rem;
+    letter-spacing: 0.025em;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1.5px solid #1a1a2e;
+    cursor: pointer;
+}
+
+.btn-outline:hover {
+    background: #1a1a2e;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(26, 26, 46, 0.2);
+}
+
+/* ===== Section Title ===== */
+.section-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 8px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 48px;
+    height: 3px;
+    background: linear-gradient(90deg, #e94560, #0f3460);
+    border-radius: 2px;
+}
+
+/* ===== Glass Effect ===== */
+.glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* ===== Badge ===== */
+.badge-bestseller {
+    background: linear-gradient(135deg, #e94560, #c23152);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
     border-radius: 4px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
 }
 
-/* Handle */
-.scroll-container::-webkit-scrollbar-thumb , body::-webkit-scrollbar{
-    background: rgb(226, 226, 226);
-    border-radius: 4px; 
-}
-
-/* Handle on hover */
-.scroll-container::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar {
-    background: #777777;
+/* ===== Toast overrides ===== */
+.Toastify__toast {
+    border-radius: 12px !important;
+    font-family: "Inter", "Poppins", sans-serif !important;
 }
